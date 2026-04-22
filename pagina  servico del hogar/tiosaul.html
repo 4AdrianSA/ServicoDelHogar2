@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bazar Fácil</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #f4f4f4;
+        margin: 0;
+      }
+
+      header {
+        background: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 15px;
+      }
+
+      .formulario {
+        background: white;
+        margin: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      input {
+        padding: 10px;
+        margin: 5px;
+        width: 80%;
+      }
+
+      button {
+        padding: 10px;
+        background: green;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .contenedor {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .producto {
+        background: white;
+        width: 250px;
+        margin: 10px;
+        border-radius: 10px;
+        padding: 10px;
+        text-align: center;
+      }
+
+      .producto img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Mi Bazar</h1>
+      <p>Productos disponibles - Contacto directo</p>
+    </header>
+
+    <div class="formulario">
+      <h3>Agregar producto</h3>
+      <input type="text" id="nombre" placeholder="Nombre del producto" /><br />
+      <input type="number" id="precio" placeholder="Precio" /><br />
+      <input type="text" id="imagen" placeholder="Link de imagen" /><br />
+      <button onclick="agregar()">Agregar producto</button>
+    </div>
+
+    <div class="contenedor" id="productos"></div>
+
+    <script>
+      // ⚠️ CAMBIAR POR EL NÚMERO REAL (con lada: 521...)
+      const telefono = "5215555555555";
+
+      function agregar() {
+        let nombre = document.getElementById("nombre").value;
+        let precio = document.getElementById("precio").value;
+        let imagen = document.getElementById("imagen").value;
+
+        if (!nombre || !precio || !imagen) {
+          alert("Llena todos los campos");
+          return;
+        }
+
+        let contenedor = document.getElementById("productos");
+
+        let div = document.createElement("div");
+        div.className = "producto";
+
+        let mensaje = `Hola, me interesa el producto: ${nombre} por $${precio}`;
+
+        div.innerHTML = `
+        <img src="${imagen}">
+        <h3>${nombre}</h3>
+        <p>$${precio} MXN</p>
+        <a href="https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}" target="_blank">
+            <button>Contactar por WhatsApp</button>
+        </a>
+    `;
+
+        contenedor.appendChild(div);
+
+        // limpiar
+        document.getElementById("nombre").value = "";
+        document.getElementById("precio").value = "";
+        document.getElementById("imagen").value = "";
+      }
+    </script>
+  </body>
+</html>
